@@ -1,0 +1,199 @@
+main {
+  width: 90%;
+  margin: 0 auto;
+  background-color: var(--background-color);
+}
+
+header {
+  background-color: var(--grey);
+  width: 100%;
+}
+
+header h1 {
+  margin: 0;
+  padding: 10px 0;
+}
+
+.logo-container {
+  width: 90%;
+  margin: 0 5%;
+}
+
+.product-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.product-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 250px));
+  grid-auto-rows: auto;
+  gap: 25px;
+  margin: 0;
+}
+
+.product-list-item {
+  display: flex;
+  flex-direction: column;
+
+  grid-row: span 6;
+  border-radius: 20px;
+  border: 1px solid black;
+  padding-bottom: 20px;
+  background-color: var(--white);
+}
+
+.product-list-image-container {
+  max-width: 250px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.product-title,
+.product-classifiers,
+.product-price,
+.product-sale-price,
+.product-about {
+  padding-left: 10px;
+}
+
+.product-about {
+  text-decoration: underline;
+}
+
+.product-price,
+.product-sale-price {
+  text-transform: uppercase;
+}
+
+.product-tag {
+  border: 1px solid black;
+  padding: 5px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.product-classifiers {
+  display: flex;
+  gap: 10px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.product-discount-tag {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--red);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-discount-tag.active {
+  display: flex;
+}
+
+.product-stock-tag {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-sale-price {
+  visibility: hidden;
+}
+
+.product-sale-price.active {
+  visibility: visible;
+}
+
+.product-stock-tag.active {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--white);
+}
+
+.product-stock-tag.active::before {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: var(--white);
+  content: "Out of stock";
+}
+
+.product-discount-tag.active::after {
+  content: "%";
+}
+
+.product-price::before {
+  content: "Price: ";
+}
+
+.product-price::after,
+.product-sale-price::after {
+  content: " DKK";
+}
+
+.product-sale-price::before {
+  content: "Sale price: ";
+}
+
+.product-title {
+  font-size: 22px;
+}
+
+button {
+  font-size: 18px;
+  padding: 1px 10px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  background-color: var(--blue);
+  color: var(--white);
+  border: none;
+}
+
+button + button {
+  margin-left: 10px;
+}
+
+button:hover {
+  cursor: pointer;
+  outline: 2px solid var(--white);
+}
+
+.filter-section,
+.sorting-section,
+.range-section {
+  display: flex;
+  align-content: center;
+  font-size: 22px;
+}
+
+.filter-section p,
+.sorting-section p,
+.range-section p {
+  margin-right: 10px;
+  margin-bottom: 20px;
+}
+
+#range {
+  accent-color: var(--blue);
+}
+
+#min,
+#max,
+#currency {
+  font-size: 18px;
+}

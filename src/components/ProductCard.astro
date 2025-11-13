@@ -1,0 +1,41 @@
+---
+const {product} = Astro.props;
+const imagePath = `https://kea-alt-del.dk/t7/images/webp/640/${product.id}.webp`;
+---
+
+<div class="product-list-item">
+  <div class="product-list-image-container">
+    <div class="product-image">
+      <a class="product-link" href={`product.html?id=${product.id}`}>
+        <img src={imagePath} alt={product.productdisplayname} />
+      </a>
+    </div>
+
+    <div class={`product-discount-tag ${product.discount ? "active" : ""}`}>
+      {product.discount}
+    </div>
+
+    <div class={`product-stock-tag ${product.soldout ? "active" : ""}`}></div>
+  </div>
+
+  <div class="product-title">
+    <a class="product-link" href={`product.html?id=${product.id}`}>
+      {product.productdisplayname}
+    </a>
+  </div>
+
+  <div class="product-classifiers">
+    <div class="product-tag product-type">{product.articletype}</div>
+    <div class="product-tag product-brand">{product.brandname}</div>
+  </div>
+
+  <div class="product-price">{product.price}</div>
+
+  <div class={`product-sale-price ${product.discount ? "active" : ""}`}>
+    {Math.round(product.price - (product.price * product.discount) / 100)}
+  </div>
+
+  <div>
+    <a class="product-about" href={`product.html?id=${product.id}`}> Read more </a>
+  </div>
+</div>

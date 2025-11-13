@@ -1,0 +1,19 @@
+---
+import "../css/general.css";
+import "../css/main.css";
+import Header from "../components/Header.astro";
+import ProductCard from "../components/ProductCard.astro";
+import ProductCard2 from "../components/ProductCard2.astro";
+import ProductList from "../layouts/ProductList.astro";
+
+const endpoint = "https://kea-alt-del.dk/t7/api/products";
+const data = await fetch(endpoint).then((res) => res.json());
+console.log(data);
+---
+
+<ProductList>
+  <Header />
+  <main>
+    {data.map((product) => <ProductCard {product} />)}
+  </main>
+</ProductList>
